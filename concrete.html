@@ -320,6 +320,34 @@ div[style*="background:#2a2a2a"] p { color:#C9D4E8 !important; }
         </table>
         <p>本ツールのロス率の初期値は3%です。型枠の精度に不安がある現場では5%で見ておくと安全です。逆に余りすぎると残コンの処分費用がかかるため、最後の1台は打設の進み具合を見てから数量を調整するのが実務的です。</p>
 
+                <h3><span class="material-symbols-outlined">touch_app</span> 本ツールでの数量の拾い方</h3>
+        <ul>
+            <li><strong>部位ごとに入力する：</strong> 符号（例：底盤、立ち上がり、土間）に分けて、縦L・横W・厚み/高さDをミリ単位で入力し、リストに積み上げます。立ち上がりのような細長い部位は、延長をL、幅をW、高さをDとして入力します。</li>
+            <li><strong>ハンチ・形状補正：</strong> 形状の選択でハンチ（斜め部分）などに対応し、単純な直方体ではない部位の体積も拾えます。</li>
+            <li><strong>ロス率を掛けて発注量にする：</strong> リストの正味合計に「全体ロス率」を掛けたものが発注量の目安です。発注はプラントの出荷単位（一般的に0.5㎥刻み）に合わせて切り上げます。</li>
+        </ul>
+
+        <h3><span class="material-symbols-outlined">calculate</span> 計算例：ベタ基礎1棟分の生コン数量</h3>
+        <p>架空の木造2階建て住宅で、数量の拾い方を追います。</p>
+        <ul>
+            <li><strong>底盤（スラブ）：</strong> 縦9,100mm × 横7,280mm × 厚み150mm ＝ 9.94㎥</li>
+            <li><strong>立ち上がり：</strong> 延長合計38,000mm × 幅150mm × 高さ450mm ＝ 2.57㎥</li>
+            <li><strong>玄関ポーチ土間：</strong> 縦1,820mm × 横910mm × 厚み100mm ＝ 0.17㎥</li>
+            <li><strong>正味合計：</strong> 約12.67㎥</li>
+            <li><strong>発注量：</strong> ロス率5%を掛けると約13.30㎥。0.5㎥刻みに切り上げて <strong>13.5㎥</strong> が発注の目安です</li>
+        </ul>
+        <p>最後の1台は、打設の進み具合を見ながら数量を調整できるよう、プラントと配車計画を共有しておくのが実務的です。余らせすぎると残コンの処分費用がかかり、不足すると打ち継ぎの品質リスクになるため、「正味＋ロス率＋最終台で調整」の3点セットで管理します。</p>
+
+        <h3><span class="material-symbols-outlined">local_shipping</span> 発注・打設当日の注意点</h3>
+        <ul>
+            <li><strong>発注単位と最小数量を確認する：</strong> 生コンは一般的に0.5㎥刻みで発注しますが、プラントによって最小出荷数量や割増料金の条件が異なります。小数量の追い足しは割高になりやすいため、正味数量の拾い漏れをなくすことが先決です。</li>
+            <li><strong>数量変更は早めに連絡する：</strong> 当日の減量・キャンセルはプラントの配車に影響します。型枠の実測で数量が変わりそうな場合は、前日までに連絡を入れてください。</li>
+            <li><strong>残コン・洗い水は適正に処理する：</strong> 余った生コンやミキサー車の洗い水は、現場で勝手に処分できません。産業廃棄物として適正に処理する手配を事前に決めておきます。</li>
+            <li><strong>伝票と実績を記録する：</strong> ミキサー車ごとの伝票数量と、打設前後の型枠の残り具合から実績数量を逆算して記録しておくと、次回以降のロス率設定の精度が上がります。</li>
+        </ul>
+
+        <h3><span class="material-symbols-outlined">link</span> 関連ツール</h3>
+        <ul><li><a href="./soil.html" style="color: var(--blue);"><strong>残土計算</strong></a>：基礎掘削で出る残土の搬出量とダンプ台数の算出に</li><li><a href="./stair.html" style="color: var(--blue);"><strong>ポーチ階段計算</strong></a>：玄関ポーチの蹴上割付と土間の高さ決めに</li><li><a href="./index.html" style="color: var(--blue);"><strong>対角線計算</strong></a>：基礎の遣方・カネ出しの対角寸法の算出に</li><li><a href="./level.html" style="color: var(--blue);"><strong>レベル換算計算</strong></a>：基礎天端など高さ基準の読み換算に</li></ul>
         <div class="profile-card">
             <div class="profile-icon material-symbols-outlined">verified_user</div>
             <div class="profile-content">

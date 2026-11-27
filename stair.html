@@ -248,6 +248,29 @@ a { color:#2E7CC4; }
         <p><strong>Q. 断面図の「基天 -〇〇」とは何ですか？</strong><br>
         A. 「基礎天端からの下がり寸法」を意味しています。現場でのブロック積みや土間コンクリート打設時、基礎の天端からスケール（メジャー）を下げて高さを確認・墨出しする際の実用的な数値として表示しています。</p>
 
+                <h3><span class="material-symbols-outlined">gavel</span> 計算の根拠：建築基準法施行令第23条（階段の寸法）</h3>
+        <p>階段の寸法は、建築基準法施行令第23条で用途ごとに定められています。住宅の階段では「蹴上23cm以下、踏面15cm以上」が法令上の基準で、玄関ポーチの段も階段の一部としてこの範囲に収めることが求められます。ただし、これはあくまで最低限の基準であり、実際に歩きやすい寸法とは開きがあります。高齢者や子どもが毎日使う玄関では、蹴上150〜180mm・踏面300mm前後を目標に段数を決めるのが実務の標準です。段数を1段増やすだけで蹴上は大きく下がるため、「急な階段になりそうだ」と感じたら、まず段数の追加やアプローチの取り回しの変更を検討してください。</p>
+
+        <h3><span class="material-symbols-outlined">calculate</span> 計算例：蹴上165mmに収まるケース</h3>
+        <p>架空の現場条件で、本ツールの計算の流れを追います。</p>
+        <ul>
+            <li><strong>条件：</strong> BM−道路＝300mm（道路がBMより300mm低い）、GL−BM＝+100mm、基礎高＝410mm、道路〜1段目＝1,500mm、段数＝4段（ポーチ天を含む）</li>
+            <li><strong>土間端の高さ：</strong> 道路はBM−300mm。水勾配2%で1,500mm進むと+30mm上がるため、土間端はBM−270mm</li>
+            <li><strong>ポーチ天の高さ：</strong> GL（BM+100mm）＋基礎高410mm−120mm＝BM+390mm</li>
+            <li><strong>蹴上：</strong> 高低差は390−（−270）＝660mm。660mm ÷ 4段 ＝ <strong>165mm</strong></li>
+        </ul>
+        <p>蹴上165mmは、歩きやすいとされる150〜180mmの範囲に収まります。同じ条件で3段にすると蹴上は220mmとなり、法令の上限（230mm）には収まるものの、日常の上り下りには急な階段です。段数の違いが使い勝手をどう変えるかは、本ツールで段数を切り替えて比較すると一目瞭然です。</p>
+
+        <h3><span class="material-symbols-outlined">warning</span> 現場での注意点</h3>
+        <ul>
+            <li><strong>BMは着工時に検測する：</strong> 道路のBM（ベンチマーク）は、舗装の打ち換えや側溝工事で高さが変わっていることがあります。既知の固定点からレベルで検測し、図面のBMとずれていないか確認してから割付に入ってください。</li>
+            <li><strong>ポーチ天端の高さの前提：</strong> 本ツールではポーチ天端を「基礎天端−120mm」として計算しています。玄関ドアの沓摺（くつずり）やタイル仕上げの納まりで天端位置が変わる設計では、基礎高の入力側で差し引いて調整してください。</li>
+            <li><strong>仕上げ厚で最下段が変わる：</strong> 踏面にタイルやモルタルを仕上げる場合、その厚みの分だけ最下段の蹴上が変わります。仕上げ厚を各段に均等に振るのか、最下段で吸収するのかを、施工前に決めて職人と共有してください。</li>
+            <li><strong>水勾配は現場条件に合わせる：</strong> 本ツールの水勾配は2%で計算しています。排水桝の位置や敷地条件で1%に変更する場合は、土間端の高さが変わるため、蹴上の再確認が必要です。</li>
+        </ul>
+
+        <h3><span class="material-symbols-outlined">link</span> 関連ツール</h3>
+        <ul><li><a href="./level.html" style="color: var(--blue);"><strong>レベル換算計算</strong></a>：BMやGLなど高さの基準を扱う計算では、複数のレーザーの読み換算に使えます</li><li><a href="./slope.html" style="color: var(--blue);"><strong>配管勾配計算</strong></a>：ポーチ下や外構の排水配管の勾配と高低差の確認に</li><li><a href="./concrete.html" style="color: var(--blue);"><strong>生コン数量計算</strong></a>：ポーチやアプローチの土間コンクリートの立米計算に</li><li><a href="./soil.html" style="color: var(--blue);"><strong>残土計算</strong></a>：外構工事の掘削で出る残土の搬出量とダンプ台数の算出に</li></ul>
         <div class="profile-card">
             <div class="profile-icon material-symbols-outlined">verified_user</div>
             <div class="profile-content">

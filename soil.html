@@ -280,7 +280,32 @@ div[style*="background:#2a2a2a"] p { color:#C9D4E8 !important; }
 <tr><td style="border:1px solid #555; padding:8px;">転石混じり土・軟岩</td><td style="border:1px solid #555; padding:8px;">1.9〜2.1 t/㎥</td><td style="border:1px solid #555; padding:8px;">1.30〜1.50</td></tr>
 </table>
 <p>実務では「ほぐした体積 × 比重 ＝ 重量」を先に確認し、体積と重量の両方がダンプの上限に収まる台数を手配するのが安全です。雨天時は含水率が上がり、同じ体積でも重量が増えるため、余裕を持った台数計画を心がけてください。</p>
-</article>
+        <h3><span class="material-symbols-outlined">functions</span> 計算の根拠：土量変化率（L・C）の考え方</h3>
+        <p>土の体積は、状態によって「地山（自然のままの状態）」「ほぐし（掘削して緩んだ状態）」「締固め（盛土して締め固めた状態）」の3つに分けて考えます。この換算に使う係数が土量変化率で、ほぐし側がL、締固め側がCです。関係は「ほぐし土量 ＝ 地山土量 × L」「締固め土量 ＝ 地山土量 × C」となり、埋め戻しに必要な地山土量は「締固め土量 ÷ C」で逆算します。国土交通省の土木工事数量算出要領など公共工事の積算では、土質ごとに標準の変化率が示されており、実務では ほぐし率 L＝1.20、締固め率 C＝0.90 が標準値として広く用いられています。本ツールは、ほぐした体積と、比重から換算した重量の両方でダンプ台数を算出し、重量側で縛られるケースも見落とさない設計です。</p>
+
+        <h3><span class="material-symbols-outlined">calculate</span> 計算例：基礎掘削とスキトリの残土</h3>
+        <p>架空の現場条件で、本ツールの計算の流れを追います。</p>
+        <ul>
+            <li><strong>スキトリ：</strong> 縦5,000mm × 横2,500mm × 深さ200mm ＝ 2.50㎥</li>
+            <li><strong>基礎掘削：</strong> 縦10,000mm × 横8,000mm × 深さ500mm ＝ 40.00㎥</li>
+            <li><strong>地山合計：</strong> 42.50㎥</li>
+            <li><strong>ほぐし土量：</strong> ほぐし率1.25を掛けて 53.13㎥</li>
+            <li><strong>重量：</strong> 比重1.8t/㎥で換算すると約95.6t</li>
+            <li><strong>ダンプ台数：</strong> 10tダンプ（平積み5.5㎥）では体積から10台。1台あたり5.5㎥×1.8t＝9.9tで重量上限（10t）にも収まるため、答えは10台です</li>
+        </ul>
+        <p>ポイントは、体積と重量の両方を確認することです。比重の重い土では「体積では入るのに重量オーバー」という事態が起こります。本ツールは両方を同時に計算し、重量側で台数が増える場合はその旨を表示します。</p>
+
+        <h3><span class="material-symbols-outlined">warning</span> 現場での注意点</h3>
+        <ul>
+            <li><strong>過積載は重量で判断される：</strong> 雨天後や粘性土では含水率が上がり、同じ体積でも重量が増えます。体積だけで台数を決めず、必ず重量換算を確認してください。</li>
+            <li><strong>受入先の条件を先に確認する：</strong> 残土の受入地・処分場ごとに、受入可能な土質・受入時間・必要な手続きが異なります。搬出当日に断られないよう、着工前に受入条件と単価を確認してください。</li>
+            <li><strong>仮置きスペースはほぐし土量で見る：</strong> 場内に一時仮置きする場合、必要な面積は地山体積ではなく、膨らんだほぐし土量が基準です。置ききれずに作業が止まる事態を避けるため、置き場は先に確保してください。</li>
+            <li><strong>数量の根拠を取り決める：</strong> 掘削深さに余掘り分を含むかどうかで請求数量は変わります。地山数量で精算するのか、搬出実績（台数・伝票）で精算するのかを、元請・搬出業者と事前に取り決めてください。</li>
+        </ul>
+
+        <h3><span class="material-symbols-outlined">link</span> 関連ツール</h3>
+        <ul><li><a href="./concrete.html" style="color: var(--blue);"><strong>生コン数量計算</strong></a>：掘削の次工程である基礎コンクリートの立米計算に</li><li><a href="./stair.html" style="color: var(--blue);"><strong>ポーチ階段計算</strong></a>：外構工事のポーチ・アプローチの蹴上割付に</li><li><a href="./slope.html" style="color: var(--blue);"><strong>配管勾配計算</strong></a>：宅内への引き込み配管や外構排水の勾配確認に</li><li><a href="./level.html" style="color: var(--blue);"><strong>レベル換算計算</strong></a>：掘削底の高さ管理など、レベル読みの換算に</li></ul>
+    </article>
 
     <div style="text-align:center; padding: 10px 0 80px 0; font-size: 0.7rem;">
         <a href="./about.html" style="color: #888; text-decoration: none;">運営者情報</a><span style="color: #444; margin: 0 10px;">|</span><a href="./policy.html" style="color: #888; text-decoration: none;">プライバシーポリシー・免責事項</a><span style="color: #444; margin: 0 10px;">|</span><a href="mailto:Hiroki199809@gmail.com" style="color: #888; text-decoration: none;">お問い合わせ</a><br><br>

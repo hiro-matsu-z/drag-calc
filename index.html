@@ -273,6 +273,7 @@ a { color:#2E7CC4; }
     <article class="article-section">
         <h2>建築・土木現場の計算を劇的に効率化する「現場計算 PRO」</h2>
         <p>「現場計算 PRO」は、住宅の基礎工事、墨出し、型枠工事、外構工事などに携わるプロフェッショナルのための無料計算ツール群です。年間多数の住宅施工管理を手がけ、現場のDX（デジタルトランスフォーメーション）を推進する現役の二級建築士が、実務の中で感じた「電卓を叩く手間の削減」を目的に独自開発しました。</p>
+        <p>想定ユーザーは、現場監督・施工管理者、職長、大工・基礎・外構などの職人、設備業者といった、現場で数字を扱うすべての方です。すべての計算はブラウザ内で完結し、入力した数値はお使いの端末内にのみ保存されるため、現場名や図面の寸法を外部に送信することはありません。会員登録は不要で、スマホのホーム画面に追加すればアプリのように起動できます。手袋をしたままの操作でも押しやすい大きなボタンと、直射日光の下でも読みやすい表示を心がけています。</p>
         <h3><span class="material-symbols-outlined">square_foot</span> 対角線計算（カネ出し・大矩）の重要性と計算式</h3>
         <p>建築現場において、建物や基礎の直角（カネ）を正確に出すことは、品質管理の最重要項目のひとつです。本ツールは、ピタゴラスの定理（三平方の定理：$a^2 + b^2 = c^2$）を内部で処理し、A寸法とB寸法から斜辺（対角線）の長さをミリ単位で瞬時に算出します。</p>
         <h3><span class="material-symbols-outlined">construction</span> 現場特有の「逃げ（枠外）」寸法への対応</h3>
@@ -294,6 +295,24 @@ a { color:#2E7CC4; }
         <p>着工前の近隣挨拶文は、住所・工事内容・着工日・担当者など最低限の入力だけで作成できます。位置図（地理院地図）付きのA4書面がそのまま印刷でき、特記事項には通行止めの日程なども書き込めます。<a href="./greeting.html" style="color: var(--blue);">近隣挨拶文 作成ツール</a>をご利用ください。</p>
         <h3><span class="material-symbols-outlined">health_and_safety</span> KY活動・安全ミーティング記録 作成ツール</h3>
         <p>毎朝のKY活動（危険予知）と安全ミーティングの記録は、日付・現場名・作業内容・危険ポイントと対策・参加者名簿を入力するだけで作成できます。体調確認の記録欄付きで、A4の記録シートがそのまま印刷できます。<a href="./ky.html" style="color: var(--blue);">KY活動・安全ミーティング記録 作成ツール</a>をご利用ください。</p>
+                <h3><span class="material-symbols-outlined">calculate</span> 計算例：基礎のカネ出し</h3>
+        <p>たとえば、A寸法5,460mm・B寸法3,640mmの基礎であれば、対角は √(5,460² ＋ 3,640²) ＝ 約6,562mm です。通り芯から150mm逃がした枠外では、A・Bそれぞれに逃げ寸法150mmを足した5,610mm・3,790mmで計算し、対角は約6,770mmになります。遣方の水糸を張る前にこの2つの数字を持っておくと、現場で巻尺を引く作業が一度で済みます。</p>
+
+        <h3><span class="material-symbols-outlined">apps</span> ツール一覧：現場の作業ごとに選べます</h3>
+        <ul>
+            <li><a href="./index.html" style="color: var(--blue);"><strong>対角線計算（このページ）</strong></a>：遣方・基礎のカネ出しに。枠外（逃げ）寸法も同時算出します</li>
+            <li><a href="./level.html" style="color: var(--blue);"><strong>レベル換算計算</strong></a>：複数のレーザーレベルの読みを共通点でつなぎ、FL・GL基準に換算します</li>
+            <li><a href="./stair.html" style="color: var(--blue);"><strong>ポーチ階段計算</strong></a>：BMと基礎高から玄関ポーチの蹴上を自動割付。水勾配2%も考慮します</li>
+            <li><a href="./concrete.html" style="color: var(--blue);"><strong>生コン数量計算</strong></a>：部位ごとに立米を積み上げ、ロス率を掛けて発注量を算出します</li>
+            <li><a href="./soil.html" style="color: var(--blue);"><strong>残土計算</strong></a>：ほぐし率と比重から搬出量とダンプ台数を、体積・重量の両面で算出します</li>
+            <li><a href="./slope.html" style="color: var(--blue);"><strong>配管勾配計算</strong></a>：勾配と高低差を相互に計算。管径別の標準勾配の目安付きです</li>
+            <li><a href="./voltage.html" style="color: var(--blue);"><strong>電圧降下計算</strong></a>：配線方式・電線サイズ・こう長から電圧降下と降下率を算出します</li>
+            <li><a href="./road.html" style="color: var(--blue);"><strong>道路使用許可 管理ガイド</strong></a>：道路使用許可と占用許可の違い、申請手順と保安設備の解説です</li>
+            <li><a href="./permit.html" style="color: var(--blue);"><strong>道路使用許可 書類作成</strong></a>：申請書・配置図・案内図・迂回路図をスマホで作成し、PDFで出力できます</li>
+            <li><a href="./greeting.html" style="color: var(--blue);"><strong>近隣挨拶文 作成</strong></a>：着工前の挨拶文を、位置図付きのA4書面で作成します</li>
+            <li><a href="./ky.html" style="color: var(--blue);"><strong>KY活動記録 作成</strong></a>：危険予知活動と安全ミーティングの記録シートを作成します</li>
+        </ul>
+        <p>工事の段取りに沿って使うと、着工前は挨拶文と道路使用許可、基礎工事では対角・レベル・生コン・残土、外構ではポーチ階段と配管勾配、電気工事では電圧降下、という流れで一通りカバーできます。</p>
         <div class="profile-card">
             <div class="profile-icon material-symbols-outlined">verified_user</div>
             <div class="profile-content">
