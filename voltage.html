@@ -265,6 +265,18 @@ a { color:#2E7CC4; }
             <li><strong>答え合わせに本ツール：</strong>例題の数値をそのまま入力すれば、降下（V）と100V・200V基準の降下率が同時に出ます。手計算→ツールで確認の反復が、定着への近道です。</li>
         </ul>
 
+                <h3><span class="material-symbols-outlined">calculate</span> 計算例：倉庫のコンセント回路</h3>
+        <p>架空の条件で計算の流れを追います。配線方式は単相3線式、こう長30m、電流30A、電線サイズ5.5mm²の場合、電圧降下は e ＝ 17.8 × 30 × 30 ÷（1000 × 5.5）≒ 2.9V です。200V基準では約1.5%の降下率となります。電線を8mm²にサイズアップすると e ≒ 2.0V（約1.0%）まで下がります。幹線と分岐回路の合計で7%以内という目安に照らすと、この区間だけで1.5%を使う計算になるため、後段の分岐回路の長さも含めて配分を考える必要があります。本ツールでは、電線サイズを切り替えるだけで降下量の変化をその場で比較できます。</p>
+
+        <h3><span class="material-symbols-outlined">warning</span> 現場での注意点</h3>
+        <ul>
+            <li><strong>始動電流の大きい負荷に注意：</strong> モーターやコンプレッサーは始動時に定格の数倍の電流が流れ、その瞬間だけ電圧降下が大きくなります。定格電流で問題なくても、始動不良が起きる場合はサイズアップを検討してください。</li>
+            <li><strong>簡易式の限界：</strong> 本ツールの簡易式は導体抵抗をベースにした近似計算です。太い幹線や長距離の配線では、リアクタンスや力率の影響で厳密計算と差が出るため、設計段階では電気工事士・主任技術者の確認を受けてください。</li>
+            <li><strong>仮設電源こそ確認する：</strong> 工事用の仮設電源は、分電盤から作業場所まで長く引き回すことが多く、電圧降下が出やすい条件です。電動工具の力不足やブレーカーの誤作動が起きたら、まず降下を疑ってください。</li>
+        </ul>
+
+        <h3><span class="material-symbols-outlined">link</span> 関連ツール</h3>
+        <ul><li><a href="./slope.html" style="color: var(--blue);"><strong>配管勾配計算</strong></a>：同じ設備工事で、排水配管の勾配と高低差の確認に</li><li><a href="./level.html" style="color: var(--blue);"><strong>レベル換算計算</strong></a>：機器設置のレベル出しで、レーザーの読み換算に</li><li><a href="./index.html" style="color: var(--blue);"><strong>対角線計算</strong></a>：建物の遣方・カネ出しの対角寸法の算出に</li><li><a href="./concrete.html" style="color: var(--blue);"><strong>生コン数量計算</strong></a>：基礎コンクリートの立米計算に</li></ul>
         <div class="profile-card">
             <div class="profile-icon material-symbols-outlined">verified_user</div>
             <div class="profile-content">
