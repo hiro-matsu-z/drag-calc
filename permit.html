@@ -2361,12 +2361,44 @@ function generatePdf() {
   }
   var total = sheetEls.length;
   setPdfState({ kind: "working", page: 0, total: total });
+  /* キャプチャ対策：画面外（left:-10000px）に置いた要素は、ブラウザによっては画像化の際に
+     端が欠けることがあるため、生成中だけシート置き場を画面内へ移し、全画面オーバーレイで覆う。
+     あわせて、端末のフォント差で内容がA4の高さを超える場合は、はみ出し分だけ内側を
+     縮小して下端の欠けを防ぐ（収まっている端末では何もしない）。 */
+  var stage = els.sheetsAll;
+  var stagePrev = stage.getAttribute("style");
+  stage.style.position = "fixed";
+  stage.style.left = "0";
+  stage.style.top = "0";
+  stage.style.zIndex = "2147483640";
+  stage.style.background = "#ffffff";
+  var overlay = document.createElement("div");
+  overlay.setAttribute("style", "position:fixed;inset:0;background:#111827;color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:17px;z-index:2147483647");
+  overlay.textContent = "PDFを作成しています…";
+  document.body.appendChild(overlay);
+  function unstage() {
+    if (stagePrev) stage.setAttribute("style", stagePrev); else stage.removeAttribute("style");
+    overlay.remove();
+  }
+  function fitSheet(el) {
+    var inner = el.firstElementChild;
+    if (!inner) return;
+    var full = inner.scrollHeight;
+    if (full > el.clientHeight + 1) {
+      var s = Math.max(0.75, el.clientHeight / full);
+      inner.style.width = Math.round(el.clientWidth / s) + "px";
+      inner.style.height = Math.round(el.clientHeight / s) + "px";
+      inner.style.transformOrigin = "top left";
+      inner.style.transform = "scale(" + s + ")";
+    }
+  }
   var canvases = [];
   var chain = Promise.resolve();
   sheetEls.forEach(function (el, i) {
     chain = chain.then(function () {
       setPdfState({ kind: "working", page: i + 1, total: total });
-      return htmlToImage.toPng(el, { pixelRatio: 2, backgroundColor: "#ffffff", skipFonts: true, cacheBust: false }).then(function (dataUrl) {
+      fitSheet(el);
+      return htmlToImage.toPng(el, { pixelRatio: 2, width: 794, height: 1123, backgroundColor: "#ffffff", skipFonts: true, cacheBust: false }).then(function (dataUrl) {
         return new Promise(function (resolve, reject) {
           var img = new Image();
           img.onload = function () {
@@ -2394,6 +2426,7 @@ function generatePdf() {
     });
     return Promise.all(pagePromises);
   }).then(function (pages) {
+    unstage();
     var pdfBlob = buildPdf(pages);
     var siteLabel = draft.siteName.trim() || draft.siteAddress.trim() || "申請書";
     var fileName = "道路使用許可申請書_" + siteLabel + ".pdf";
@@ -2404,6 +2437,7 @@ function generatePdf() {
     a.href = pdfUrl; a.download = fileName;
     document.body.appendChild(a); a.click(); a.remove();
   }).catch(function () {
+    unstage();
     setPdfState({ kind: "error", message: "PDFを作成できませんでした。地図の読み込みが終わってから、もう一度お試しください。" });
   });
 }
