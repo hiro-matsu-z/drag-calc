@@ -1225,6 +1225,7 @@ function applicationSheetHTML(data) {
   var methodText = "作業帯（幅" + numLabel(data.workWidth) + "m×延長" + numLabel(data.workLength) + "m" + (area > 0 ? "・面積" + numLabel(area) + "㎡" : "") + "）を設置し、" + esc(data.regulation) + "とする。交通誘導員" + data.guards + "名を配置する。" + pedestrianText;
   var placeText = data.siteName.trim() ? data.siteAddress + "　" + data.siteName : data.siteAddress;
 
+  var methodFont = methodText.length > 130 ? 12 : methodText.length > 95 ? 13 : methodText.length > 70 ? 14 : 15;
   var labelCell = "text-align:center;vertical-align:middle;padding:6px 16px;border:1px solid #111;font-size:14.5px";
   var subLabelCell = "text-align:center;vertical-align:middle;padding:6px 12px;border:1px solid #111;font-size:14.5px";
   var valueCell = "vertical-align:middle;padding:8px 14px;border:1px solid #111;font-size:15px;line-height:1.6";
@@ -1234,7 +1235,7 @@ function applicationSheetHTML(data) {
   /* 様式の枠は公式どおり幅164.8mm（623px）に寄せて中央配置する */
   h += '<div style="width:623px;margin:-8px auto 0">';
   h += '<p style="font-size:13.5px;margin:0 0 4px">別記様式第六（第十条関係）</p>';
-  h += '<div style="border:1px solid #111;border-bottom:none;padding:14px 22px 12px;min-height:176px;box-sizing:border-box">';
+  h += '<div style="border:1px solid #111;border-bottom:none;padding:14px 22px 12px;min-height:150px;box-sizing:border-box">';
   h += '<h2 style="text-align:center;font-size:23px;font-weight:700;letter-spacing:9px;margin:2px 0 0">道路使用許可申請書</h2>';
   h += '<p style="text-align:right;font-size:15px;margin:12px 6px 0">' + esc(appDate) + "</p>";
   h += '<div style="display:flex;align-items:flex-start">';
@@ -1246,19 +1247,19 @@ function applicationSheetHTML(data) {
   h += "</div></div></div>";
 
   h += '<table style="width:100%;border-collapse:collapse"><colgroup><col style="width:10.8%" /><col style="width:10.4%" /><col style="width:42.9%" /><col style="width:11.5%" /><col style="width:24.4%" /></colgroup><tbody>';
-  h += '<tr style="height:45px"><td style="' + labelCell + '" colspan="2">道路使用の目的</td><td style="' + valueCell + '" colspan="3">' + esc(data.purpose) + "</td></tr>";
-  h += '<tr style="height:45px"><td style="' + labelCell + '" colspan="2">場所又は区間</td><td style="' + valueCell + '" colspan="3">' + esc(placeText) + "</td></tr>";
-  h += '<tr style="height:45px"><td style="' + labelCell + '" colspan="2">' + spreadLabel("期間") + '</td><td style="' + valueCell + ';text-align:center" colspan="3">' + esc(periodText) + "</td></tr>";
-  h += '<tr style="height:45px"><td style="' + labelCell + '" colspan="2">方法又は形態</td><td style="' + valueCell + '" colspan="3">' + methodText + "</td></tr>";
-  h += '<tr style="height:45px"><td style="' + labelCell + '" colspan="2">' + spreadLabel("添付書類") + '</td><td style="' + valueCell + '" colspan="3">案内図、配置図' + (data.hasDetourSheet ? "、迂回路図" : "") + "</td></tr>";
-  h += '<tr style="height:45px"><td style="' + labelCell + ";padding:0;" + dbl + '" rowspan="2">'
+  h += '<tr style="height:42px"><td style="' + labelCell + '" colspan="2">道路使用の目的</td><td style="' + valueCell + '" colspan="3">' + esc(data.purpose) + "</td></tr>";
+  h += '<tr style="height:42px"><td style="' + labelCell + '" colspan="2">場所又は区間</td><td style="' + valueCell + '" colspan="3">' + esc(placeText) + "</td></tr>";
+  h += '<tr style="height:42px"><td style="' + labelCell + '" colspan="2">' + spreadLabel("期間") + '</td><td style="' + valueCell + ';text-align:center" colspan="3">' + esc(periodText) + "</td></tr>";
+  h += '<tr style="height:42px"><td style="' + labelCell + '" colspan="2">方法又は形態</td><td style="' + valueCell + ';font-size:' + methodFont + 'px;line-height:1.45" colspan="3">' + methodText + "</td></tr>";
+  h += '<tr style="height:42px"><td style="' + labelCell + '" colspan="2">' + spreadLabel("添付書類") + '</td><td style="' + valueCell + '" colspan="3">案内図、配置図' + (data.hasDetourSheet ? "、迂回路図" : "") + "</td></tr>";
+  h += '<tr style="height:42px"><td style="' + labelCell + ";padding:0;" + dbl + '" rowspan="2">'
     + '<div style="height:44px;display:flex;align-items:center;padding:0 10px">' + spreadLabel("現場") + "</div>"
     + '<div style="height:44px;display:flex;align-items:center;padding:0 10px">' + spreadLabel("責任者") + "</div></td>"
     + '<td style="' + subLabelCell + '">' + spreadLabel("住所") + '</td><td style="' + valueCell + '" colspan="3">' + esc(data.managerAddress) + "</td></tr>";
-  h += '<tr style="height:45px"><td style="' + subLabelCell + ";" + dbl + '">' + spreadLabel("氏名") + '</td><td style="' + valueCell + ";" + dbl + '">' + esc(data.managerName) + '</td><td style="' + subLabelCell + ";" + dbl + '">' + spreadLabel("電話") + '</td><td style="' + valueCell + ";" + dbl + '">' + esc(data.managerPhone) + "</td></tr>";
+  h += '<tr style="height:42px"><td style="' + subLabelCell + ";" + dbl + '">' + spreadLabel("氏名") + '</td><td style="' + valueCell + ";" + dbl + '">' + esc(data.managerName) + '</td><td style="' + subLabelCell + ";" + dbl + '">' + spreadLabel("電話") + '</td><td style="' + valueCell + ";" + dbl + '">' + esc(data.managerPhone) + "</td></tr>";
   h += "</tbody></table>";
 
-  h += '<div style="border:1px solid #111;border-top:none;padding:12px 22px 16px;min-height:278px;box-sizing:border-box">';
+  h += '<div style="border:1px solid #111;border-top:none;padding:12px 22px 16px;min-height:225px;box-sizing:border-box">';
   h += '<p style="font-size:15px;margin:2px 0 0 12px">第　　　　　号</p>';
   h += '<h3 style="text-align:center;font-size:22px;font-weight:400;letter-spacing:10px;margin:8px 0 12px">道路使用許可証</h3>';
   h += '<p style="font-size:15px;margin:0 0 0 8px">上記のとおり許可する。ただし、次の条件に従うこと。</p>';
@@ -2412,6 +2413,13 @@ function generatePdf() {
     var inner = el.firstElementChild;
     if (!inner) return;
     var full = inner.scrollHeight;
+    if (full <= el.clientHeight + 1) return;
+    /* transform縮小は画像化で効かない環境があるため、まず上下余白を詰めて収める */
+    var excess = full - el.clientHeight;
+    var pad = Math.max(14, 56 - Math.ceil(excess / 2) - 4);
+    inner.style.paddingTop = pad + "px";
+    inner.style.paddingBottom = pad + "px";
+    full = inner.scrollHeight;
     if (full > el.clientHeight + 1) {
       var s = Math.max(0.75, el.clientHeight / full);
       inner.style.width = Math.round(el.clientWidth / s) + "px";
